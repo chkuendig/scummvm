@@ -24,7 +24,7 @@
 
 #include "common/scummsys.h"
 
-#if defined(USE_TTS) && defined(EMSCRIPTEN)
+#if defined(USE_TTS) && defined(__EMSCRIPTEN__)
 
 #include "common/list.h"
 #include "common/str.h"
