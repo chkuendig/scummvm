@@ -139,7 +139,7 @@ public:
 		#if defined(MACOSX) || defined(IPHONE) && !defined(IPHONE_TVOS)
 		LINK_PLUGIN(COREMIDI)
 		#endif
-		#if defined(EMSCRIPTEN)
+		#if defined(EMSCRIPTEN) && defined(USE_MIDI)
 		LINK_PLUGIN(WEBMIDI)
 		#endif
 

@@ -4475,6 +4475,11 @@ if test "$_midi" = no ; then
 	echo "   Disabling mt32emu, fluidsynth, fluidlite, timidity and sonivox because MIDI is unused by enabled engines"
 fi
 
+# MIDI use is known after checking the enabled engines.
+if test "$_host_os" = emscripten && test "$_midi" != no ; then
+	append_var LDFLAGS "--js-library $_srcdir/backends/midi/webmidi.js"
+fi
+
 if test "$_universaltracker" = no ; then
 	_libmikmod=no
 	_libopenmpt=no
