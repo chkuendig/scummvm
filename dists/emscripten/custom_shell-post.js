@@ -6,5 +6,7 @@ JSEvents.removeAllHandlersOnTarget = function(){};
 
 // Make sure to release any resources (e.g. RetroWave or Midi Devices) when leaving the page
 window.addEventListener("beforeunload", function (e) {
-	Module["_raise"](2); // SIGINT
+	if (typeof Module["_raise"] === "function") {
+		Module["_raise"](2); // SIGINT
+	}
 });

@@ -27,14 +27,13 @@
 #include "backends/networking/http/request.h"
 #include "common/ustr.h"
 typedef Common::BaseCallback<const Common::String *> *CloudConnectionCallback;
+
+extern "C" void OSystem_Emscripten_cloudConnectionWizardCallback(char *str);
 #endif
 
-extern "C" {
-void cloud_connection_json_callback(char *str);       // pass cloud storage activation data from JS to setup wizard
-}
 class OSystem_Emscripten : public OSystem_POSIX {
 #ifdef USE_CLOUD
-	friend void ::cloud_connection_json_callback(char *str);
+	friend void ::OSystem_Emscripten_cloudConnectionWizardCallback(char *str);
 #endif
 protected:
 #ifdef USE_CLOUD

@@ -3405,6 +3405,7 @@ EOF
 		append_var LDFLAGS "-s EXPORTED_FUNCTIONS=[_main,_malloc,_free,_raise]"
 		append_var LDFLAGS "-s EXPORTED_RUNTIME_METHODS=[ccall,lengthBytesUTF8,setValue,writeArrayToMemory]"
 		append_var LDFLAGS "--js-library $_srcdir/backends/networking/http/emscripten/networkreadstream-emscripten.js"
+		append_var LDFLAGS "--js-library $_srcdir/backends/platform/sdl/emscripten/emscripten.js"
 		if test "$_tts" != "no" ; then
 			append_var LDFLAGS "--js-library $_srcdir/backends/text-to-speech/emscripten/emscripten-text-to-speech.js"
 		fi
