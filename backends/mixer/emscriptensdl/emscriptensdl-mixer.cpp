@@ -108,7 +108,7 @@ void EmscriptenSdlMixerManager::stopTimer() {
 
 void EmscriptenSdlMixerManager::emscriptenSdl3Callback(void *userdata, SDL_AudioStream *stream, int additional_amount, int total_amount) {
 	static int emptyBufferCount = 0;
-	static int lastEmptyBufferPrint = 0;
+	static uint32 lastEmptyBufferPrint = 0;
 	EmscriptenSdlMixerManager *manager = (EmscriptenSdlMixerManager *)userdata;
 
 	if (manager->_dataBuffers->size() > 0) {
@@ -119,10 +119,11 @@ void EmscriptenSdlMixerManager::emscriptenSdl3Callback(void *userdata, SDL_Audio
 	} else {
 		emptyBufferCount++;
 	}
-	if (g_system->getMillis() - 5000 > lastEmptyBufferPrint && emptyBufferCount > 0) {
+	const uint32 now = g_system->getMillis();
+	if (now - lastEmptyBufferPrint >= 5000 && emptyBufferCount > 0) {
 		debug(5, "EmscriptenSdlMixerManager::emscriptenSdl3Callback called %d times in last 5 second with empty buffer", emptyBufferCount);
 		emptyBufferCount = 0;
-		lastEmptyBufferPrint = g_system->getMillis();
+		lastEmptyBufferPrint = now;
 	}
 	// Just store the requested amount, updateMixer will process it
 	manager->_lastRequestedAmount = additional_amount;
