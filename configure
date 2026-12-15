@@ -3404,7 +3404,7 @@ EOF
 
 		append_var LDFLAGS "-s EXPORTED_FUNCTIONS=[_main,_malloc,_free,_raise]"
 		append_var LDFLAGS "-s EXPORTED_RUNTIME_METHODS=[ccall,lengthBytesUTF8,setValue,writeArrayToMemory]"
-		append_var LDFLAGS "--js-library backends/networking/http/emscripten/networkreadstream-emscripten.js"
+		append_var LDFLAGS "--js-library $_srcdir/backends/networking/http/emscripten/networkreadstream-emscripten.js"
 
 		append_var LDFLAGS "-O2"
 		_optimization_level=-O2
@@ -5548,7 +5548,7 @@ echo "$_tts"
 #
 echocheck "Vorbis"
 VORBISFILE=-lvorbisfile
-if test "$_host_os" = kolibrios ; then
+if test "$_host_os" = kolibrios || test "$_host_os" = emscripten ; then
     VORBISFILE=
 fi
 if test "$_vorbis" = auto ; then
